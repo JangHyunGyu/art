@@ -1,146 +1,207 @@
 :root {
-    --bg-color: #fdfbf7;
-    --text-color: #4a4a4a;
-    --accent-color: #8e8e8e;
-    --card-bg: #ffffff;
+    --paper: #f7f3ec;
+    --surface: #fbf8f2;
+    --ink: #231f1b;
+    --ink-soft: #5c544b;
+    --line: rgba(92, 84, 75, 0.16);
+    --line-strong: rgba(92, 84, 75, 0.36);
+    --accent: #7a6248;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    overflow-x: clip;
 }
 
 body {
-    margin: 0;
-    padding: 0;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: 'Gowun Batang', serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Gowun Batang', 'Playfair Display', Georgia, serif;
     min-height: 100vh;
+    line-height: 1.65;
 }
 
 .sunlight-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%);
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 252, 244, 0.55) 0%, rgba(247, 243, 236, 0) 48%);
     pointer-events: none;
-    z-index: -1;
+    z-index: 1;
 }
 
+/* Header & Unified Top Bar */
 .gallery-header {
+    position: relative;
+    z-index: 2;
     text-align: center;
-    padding: 4rem 2rem;
-    animation: fadeIn 1.5s ease-out;
+    padding-bottom: 1.5rem;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.top-nav.site-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid var(--line);
 }
 
-.top-nav {
-    position: absolute;
-    top: 2rem;
-    left: 2rem;
+.site-brand {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
 }
 
 .home-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     text-decoration: none;
-    color: var(--text-color);
-    font-size: 1.1rem;
-    padding: 0.5rem 1rem;
-    border: 1px solid transparent;
-    transition: all 0.3s ease;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.25rem;
+    border-bottom: 1px solid transparent;
+    transition: color 0.25s ease, border-color 0.25s ease;
 }
 
-.home-link:hover {
-    border-color: var(--text-color);
+.home-link:hover,
+.home-link:focus-visible {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+}
+
+.gallery-hero {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 1rem;
 }
 
 .gallery-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.5rem;
-    margin: 0;
-    color: #2c3e50;
-    letter-spacing: 0.05em;
+    font-family: 'Cormorant Garamond', 'Playfair Display', 'Gowun Batang', serif;
+    font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+    letter-spacing: 0.03em;
+    line-height: 1.15;
 }
 
 .gallery-subtitle {
-    font-size: 1.2rem;
-    color: var(--accent-color);
-    margin-top: 1rem;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    letter-spacing: 0.02em;
 }
 
+/* Museum Exhibition Grid */
 .gallery-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
+    position: relative;
+    z-index: 2;
+    max-width: 1040px;
+    margin: 1rem auto 4.5rem;
+    padding: 0 1.25rem;
 }
 
 .art-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 3rem;
-    padding-bottom: 4rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem;
 }
 
 .art-item {
-    background: var(--card-bg);
-    padding: 1rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 1.35rem 1.35rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
     cursor: pointer;
+    box-shadow: 0 10px 28px rgba(35, 31, 27, 0.05);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.art-item--featured {
+    grid-column: 1 / -1;
 }
 
 .art-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    box-shadow: 0 16px 36px rgba(35, 31, 27, 0.09);
+}
+
+.art-item:focus-visible,
+.site-brand:focus-visible,
+.home-link:focus-visible,
+.close-btn:focus-visible,
+.fullscreen-close-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 .art-item img {
     width: 100%;
     height: auto;
-    object-fit: contain;
     display: block;
+    background: #efe9de;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
 }
 
 .art-info {
-    padding: 1.5rem 0.5rem 0.5rem;
-    text-align: center;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid var(--line);
 }
 
 .art-info h3 {
-    margin: 0;
     font-size: 1.2rem;
-    font-weight: normal;
+    font-weight: 500;
+    color: var(--ink);
 }
 
 .art-info p {
-    margin: 0.5rem 0 0;
-    font-size: 0.9rem;
-    color: var(--accent-color);
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
 }
 
-/* Modal */
+/* Monograph Detail Modal */
 .modal {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(253, 251, 247, 0.95);
+    inset: 0;
     z-index: 100;
+    background-color: rgba(27, 23, 20, 0.84);
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    overflow-y: auto;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.28s ease;
 }
 
 .modal:not([hidden]) {
@@ -149,140 +210,157 @@ body {
 }
 
 .modal-content {
-    width: 90%;
-    max-width: 800px;
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    padding: 2rem;
+    max-width: 820px;
+    width: 100%;
     max-height: 90vh;
-    position: relative;
-    text-align: center;
     overflow-y: auto;
-    padding: 3.5rem 1rem 1rem;
-    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
 }
 
 .modal-content img {
     max-width: 100%;
-    max-height: 60vh;
+    max-height: 56vh;
     width: auto;
     height: auto;
     object-fit: contain;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+    background: #efe9de;
+    padding: 0.65rem;
+    border: 1px solid var(--line);
+}
+
+#modal-image {
+    cursor: zoom-in;
 }
 
 .modal-info {
-    margin-top: 2rem;
-    padding-bottom: 2rem;
+    width: 100%;
+    text-align: center;
 }
 
 .modal-info h2 {
-    font-family: 'Playfair Display', serif;
-    margin: 0;
-    font-size: 2rem;
+    font-family: 'Cormorant Garamond', 'Gowun Batang', serif;
+    font-size: clamp(1.45rem, 3vw, 1.9rem);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
 }
 
 .modal-info p {
-    color: var(--accent-color);
-    margin-top: 0.5rem;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+    margin-bottom: 1.25rem;
 }
 
-/* 상세 설명 스타일 */
 .modal-detail {
-    max-width: 700px;
-    margin: 2rem auto 0;
     text-align: left;
-    line-height: 1.9;
-    color: var(--text-color);
+    max-width: 640px;
+    margin: 0 auto;
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
 }
 
 .modal-detail .detail-intro {
-    text-align: center;
-    font-size: 1.1rem;
-    color: #5a6c7d;
-    letter-spacing: 0.1em;
-    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 1.4rem;
+    word-break: keep-all;
 }
 
 .modal-detail blockquote {
     font-style: italic;
-    color: #5a6c7d;
-    border-left: 3px solid #8e8e8e;
-    padding-left: 1.2rem;
-    margin: 1.5rem 0 2rem;
-    text-align: center;
+    font-size: 1.05rem;
+    color: var(--ink);
+    border-left: 3px solid var(--accent);
+    padding-left: 1.1rem;
+    margin: 1.4rem 0;
     line-height: 1.7;
 }
 
 .modal-detail section {
-    margin-bottom: 1.8rem;
+    margin-bottom: 1.4rem;
 }
 
 .modal-detail h4 {
-    font-size: 1.1rem;
-    margin: 0 0 0.8rem;
-    color: #2c3e50;
-    border-bottom: 1px solid #e0e0e0;
-    padding-bottom: 0.4rem;
+    font-size: 0.95rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.04em;
 }
 
 .modal-detail p {
-    margin: 0;
-    color: var(--text-color);
-    text-align: justify;
+    font-size: 0.94rem;
+    line-height: 1.85;
+    color: var(--ink-soft);
+    word-break: keep-all;
 }
 
 .modal-detail ul {
-    margin: 0;
-    padding-left: 1.2rem;
+    list-style: none;
+    padding: 0;
 }
 
 .modal-detail li {
-    margin-bottom: 1rem;
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    margin-bottom: 0.3rem;
 }
 
 .modal-detail li strong {
-    color: #2c3e50;
+    color: var(--ink);
 }
 
 .close-btn {
-    position: fixed;
-    top: 1.5rem;
-    right: 1.5rem;
-    background: transparent;
-    border: 1px solid rgba(100, 100, 100, 0.3);
+    position: sticky;
+    top: 0;
+    align-self: flex-end;
+    margin-bottom: 0.5rem;
+    width: 44px;
+    height: 44px;
+    font-size: 1.65rem;
+    line-height: 1;
+    border: 1px solid var(--line);
     border-radius: 50%;
-    width: 2.2rem;
-    height: 2.2rem;
-    font-size: 1.2rem;
-    font-weight: 300;
+    background: var(--surface);
+    color: var(--ink);
     cursor: pointer;
-    color: rgba(80, 80, 80, 0.5);
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    z-index: 101;
-    transition: all 0.3s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    z-index: 5;
 }
 
 .close-btn:hover {
-    color: rgba(80, 80, 80, 0.8);
-    border-color: rgba(100, 100, 100, 0.5);
+    background: var(--paper);
+    border-color: var(--line-strong);
 }
 
-/* 전체화면 이미지 오버레이 */
+/* Fullscreen Overlay */
 .fullscreen-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.95);
+    inset: 0;
     z-index: 200;
+    background-color: rgba(18, 16, 14, 0.96);
     display: flex;
     justify-content: center;
     align-items: center;
-    cursor: pointer;
+    padding: 20px;
+    cursor: zoom-out;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.25s ease;
 }
 
 .fullscreen-overlay:not([hidden]) {
@@ -291,25 +369,91 @@ body {
 }
 
 .fullscreen-overlay img {
-    max-width: 98vw;
-    max-height: 98vh;
+    max-width: 96vw;
+    max-height: 92vh;
     width: auto;
     height: auto;
     object-fit: contain;
 }
 
-/* 모달 이미지 클릭 가능 표시 */
-#modal-image {
-    cursor: zoom-in;
+.fullscreen-close-btn {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(18px, env(safe-area-inset-right));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(251, 248, 242, 0.35);
+    background: rgba(24, 21, 18, 0.75);
+    color: #fbf8f2;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 205;
+}
+
+.fullscreen-close-btn:hover {
+    background: rgba(251, 248, 242, 0.16);
+}
+
+@media (max-width: 1024px) {
+    .gallery-container {
+        max-width: 820px;
+    }
+
+    .art-grid {
+        gap: 1.65rem;
+    }
 }
 
 @media (max-width: 768px) {
-    .gallery-title {
-        font-size: 2.5rem;
+    .top-nav.site-bar {
+        padding: 0.75rem 1rem;
+    }
+
+    .site-brand {
+        font-size: 0.92rem;
+        letter-spacing: 0.16em;
+    }
+
+    .site-nav-links {
+        gap: 0.75rem;
+    }
+
+    .home-link {
+        font-size: 0.78rem;
+    }
+
+    .gallery-hero {
+        padding: 1.85rem 1rem 0.65rem;
     }
 
     .art-grid {
         grid-template-columns: 1fr;
-        gap: 2rem;
+        gap: 1.5rem;
+    }
+
+    .art-item {
+        padding: 1rem 1rem 1.15rem;
+    }
+
+    .art-item--featured img {
+        max-height: none;
+    }
+
+    .modal-content {
+        padding: 1.25rem;
+        max-height: 92vh;
+    }
+}
+
+@media (max-width: 430px) {
+    .art-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
     }
 }

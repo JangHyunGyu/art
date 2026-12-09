@@ -98,3 +98,29 @@ document.addEventListener('DOMContentLoaded', function() {
     // 전체화면 클릭 시 닫기
     document.getElementById('fullscreen-overlay').addEventListener('click', closeFullscreen);
 });
+
+
+// Keyboard access and Escape support for art cards and modals
+document.querySelectorAll('.art-item').forEach((item) => {
+    const title = item.querySelector('h3');
+    if (title && !item.getAttribute('aria-label')) {
+        item.setAttribute('aria-label', `${title.textContent.trim()} 상세 보기`);
+    }
+    item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            item.click();
+        }
+    });
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const fsOverlay = document.getElementById('fullscreen-overlay');
+    const modal = document.getElementById('image-modal');
+    if (fsOverlay && !fsOverlay.hidden && typeof closeFullscreen === 'function') {
+        closeFullscreen();
+    } else if (modal && !modal.hidden && typeof closeModal === 'function') {
+        closeModal();
+    }
+});
