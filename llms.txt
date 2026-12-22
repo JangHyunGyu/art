@@ -1,5 +1,5 @@
 # Myoseon Art Gallery
-> Korean art gallery by Myoseon, featuring emotional paintings, oil-style works, watercolor, acrylic, and visual storytelling.
+> Korean art gallery by Myoseon, featuring ink-and-wash, acrylic, and watercolor paintings with quiet visual storytelling.
 
 ## About
 Myoseon Art Gallery is a personal online gallery for Myoseon's visual artwork. The site presents paintings and emotional gallery pieces with a quiet, reflective tone.
