@@ -417,6 +417,11 @@ body {
     background: rgba(251, 248, 242, 0.16);
 }
 
+.fullscreen-close-btn:focus-visible {
+    outline: 2px solid #fbf8f2;
+    outline-offset: 3px;
+}
+
 @media (max-width: 1024px) {
     .gallery-container {
         max-width: 820px;

@@ -76,19 +76,41 @@ function closeModal() {
     modalOpener = null;
 }
 
+// 전체화면을 닫을 때 초점을 돌려줄 요소
+let fullscreenOpener = null;
+
 // 전체화면 이미지 열기
 function openFullscreen(imageSrc) {
     const overlay = document.getElementById('fullscreen-overlay');
     const fullscreenImg = document.getElementById('fullscreen-image');
-    
+    const modalImg = document.getElementById('modal-image');
+    const closeBtn = overlay.querySelector('.fullscreen-close-btn');
+
+    if (overlay.hidden) {
+        fullscreenOpener = document.activeElement;
+    }
     fullscreenImg.src = imageSrc;
+    fullscreenImg.alt = modalImg ? modalImg.alt : '';
     overlay.hidden = false;
+    if (closeBtn) {
+        closeBtn.focus({ preventScroll: true });
+    }
 }
 
 // 전체화면 닫기
 function closeFullscreen() {
     const overlay = document.getElementById('fullscreen-overlay');
+    if (overlay.hidden) return;
     overlay.hidden = true;
+
+    const modal = document.getElementById('image-modal');
+    const target = (fullscreenOpener && fullscreenOpener !== document.body && fullscreenOpener.isConnected)
+        ? fullscreenOpener
+        : document.getElementById('modal-image');
+    fullscreenOpener = null;
+    if (modal && !modal.hidden && target) {
+        target.focus({ preventScroll: true });
+    }
 }
 
 // DOM 로드 후 이벤트 연결
