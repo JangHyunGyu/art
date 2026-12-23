@@ -153,6 +153,7 @@ body {
 .site-brand:focus-visible,
 .home-link:focus-visible,
 .close-btn:focus-visible,
+#modal-image:focus-visible,
 .fullscreen-close-btn:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
@@ -204,6 +205,12 @@ body {
     transition: opacity 0.28s ease;
 }
 
+/* 닫힌 창의 초점·낭독 제외, 사라지는 효과가 끝난 뒤 숨김 */
+.modal[hidden] {
+    visibility: hidden;
+    transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+}
+
 .modal:not([hidden]) {
     opacity: 1;
     pointer-events: auto;
@@ -223,6 +230,11 @@ body {
     flex-direction: column;
     align-items: center;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
+}
+
+/* 스크립트로만 초점을 받는 상세 영역 */
+.modal-content:focus {
+    outline: none;
 }
 
 .modal-content img {
@@ -326,6 +338,7 @@ body {
     top: 0;
     align-self: flex-end;
     margin-bottom: 0.5rem;
+    flex-shrink: 0;
     width: 44px;
     height: 44px;
     font-size: 1.65rem;
@@ -361,6 +374,11 @@ body {
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease;
+}
+
+.fullscreen-overlay[hidden] {
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
 }
 
 .fullscreen-overlay:not([hidden]) {

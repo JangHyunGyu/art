@@ -35,6 +35,9 @@ const artworks = {
     }
 };
 
+// 상세 창을 닫을 때 초점을 돌려줄 요소
+let modalOpener = null;
+
 function openModal(artId) {
     const artwork = artworks[artId];
     if (!artwork) return;
@@ -51,14 +54,26 @@ function openModal(artId) {
     modalDesc.textContent = artwork.desc;
     modalDetail.innerHTML = artwork.detail;
 
+    if (modal.hidden) {
+        modalOpener = document.activeElement;
+    }
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+
+    // 이전 작품의 스크롤 위치 초기화, 방향키·Space로 설명을 읽도록 초점 이동
+    const modalContent = modal.querySelector('.modal-content');
+    modalContent.scrollTop = 0;
+    modalContent.focus({ preventScroll: true });
 }
 
 function closeModal() {
     const modal = document.getElementById('image-modal');
     modal.hidden = true;
     document.body.style.overflow = '';
+    if (modalOpener && modalOpener !== document.body) {
+        modalOpener.focus({ preventScroll: true });
+    }
+    modalOpener = null;
 }
 
 // 전체화면 이미지 열기
@@ -91,8 +106,15 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // 모달 이미지 클릭 시 전체화면
-    document.getElementById('modal-image').addEventListener('click', function() {
+    const modalImage = document.getElementById('modal-image');
+    modalImage.addEventListener('click', function() {
         openFullscreen(this.src);
+    });
+    modalImage.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.click();
+        }
     });
 
     // 전체화면 클릭 시 닫기

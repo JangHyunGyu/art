@@ -96,9 +96,9 @@
     </main>
 
     <div id="image-modal" class="modal" hidden>
-        <div class="modal-content">
+        <div class="modal-content" tabindex="-1">
             <button type="button" class="close-btn" onclick="closeModal()" aria-label="작품 상세 닫기">&times;</button>
-            <img id="modal-image" src="" alt="" title="클릭하면 전체 화면으로 보기">
+            <img id="modal-image" src="" alt="" role="button" tabindex="0" title="클릭하면 전체 화면으로 보기">
             <div class="modal-info">
                 <h2 id="modal-title"></h2>
                 <p id="modal-desc"></p>
